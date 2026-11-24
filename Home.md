@@ -14,9 +14,9 @@ Use this checklist to prepare a Vigolium project and review stored findings. The
 
 - Enter the full path to the Vigolium fork and the project name.
 
-  ```bash
-  read -r -p 'Vigolium fork directory: ' VIGOLIUM_DIR
-  read -r -p 'Project name: ' PROJECT
+  ```fish
+  read -L -P 'Vigolium fork directory: ' VIGOLIUM_DIR
+  read -P 'Project name: ' PROJECT
   ```
 
 ## 2. Apply the Vigolium settings
