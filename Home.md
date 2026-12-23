@@ -122,11 +122,12 @@ Use this procedure only if the model provider has approval to receive the eviden
 
   ```bash
   REVIEW_DIR=$(mktemp -d "$REPORT_DIR/vigolium-findings.XXXXXX") &&
-  fish "$VIGOLIUM_DIR/scripts/check-findings.fish" --run \
+  bash "$VIGOLIUM_DIR/scripts/check-findings.sh" --run \
     --project "$PROJECT_UUID" --models "$REVIEW_MODELS" --outdir "$REVIEW_DIR"
   ```
 
-  The script sends stored evidence to the model provider. It saves the verdicts in `REVIEW_DIR`.
+  The script sends stored evidence to the model provider. It saves the verdicts in `REVIEW_DIR` and prints the `vigolium export --only findings --verdict confirmed,triaged ...` command for the findings that survived the re-check.
 
 - Examine each verdict against the stored evidence.
+- If the reviewed verdicts should change the stored finding status, add `--apply-consensus` to the same command to apply the unanimous verdicts.
 - Do not put project data, evidence, or verdict files in the public wiki.
